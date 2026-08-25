@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/*
+  Design tokens measured from the Fuel template (fuel.framer.website).
+  One typeface, monochrome palette, and a deliberately bimodal type scale:
+  micro-labels at 10-12px against display type at 46-195px, with almost
+  nothing in between. That gap is the defining characteristic — resist
+  adding mid-sized steps.
+*/
+@theme {
+  /* Switzer stands in for BDO Grotesk (commercial, Atipo). Swap here only. */
+  --font-display: "Switzer", "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #000000;
+  --color-paper: #f7f7f7;
+  --color-surface: #111111;
+  --color-accent: #d1e1e8;
+
+  /* labels + body */
+  --text-label: 0.625rem; /* 10px */
+  --text-label--line-height: 1.1;
+  --text-label-lg: 0.75rem; /* 12px */
+  --text-label-lg--line-height: 1.1;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.45;
+
+  /* display */
+  --text-display-xs: 2.875rem; /* 46px  archive rows */
+  --text-display-sm: 3.5rem; /* 56px  section titles */
+  --text-display-md: 4.375rem; /* 70px */
+  --text-display-lg: 6.25rem; /* 100px marquee, stats */
+  --text-display-xl: 12.1875rem; /* 195px anchor numerals */
+
+  --hairline-dark: rgba(0, 0, 0, 0.16);
+  --hairline-light: rgba(255, 255, 255, 0.16);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+  The micro-label used for every section marker and corner tag. Fuel sets these
+  in sentence case at 12px with -0.5px tracking — not uppercase and not letter-
+  spaced out. Keeping the case makes "(About Us)" and "(Portfolio)" read as
+  asides rather than headings, which is the whole point of the device.
+*/
+@utility label {
+  font-size: var(--text-label-lg);
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+@utility label-sm {
+  font-size: var(--text-label);
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+}
+
+/* Display type is always set tight — Fuel's headings nearly touch. */
+@utility display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.82;
+}
+
+/*
+  The hero wordmark. Fuel's is set at the top of BDO Grotesk's weight axis —
+  computed font-weight 1000 — which is why it reads as a solid slab. Switzer
+  tops out at 900, so that's what we use, with tighter tracking to close the
+  counters the extra weight opens up.
+*/
+@utility wordmark {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+}
+
+/*
+  Fuel's hero wordmark is a pre-rendered image with a brushed-metal fill.
+  Reproduced here as a clipped gradient so it stays live text — selectable,
+  searchable, and resizable. Falls back to solid white where background-clip
+  isn't supported.
+*/
+@utility chrome {
+  color: #ffffff;
+
+  @supports (-webkit-background-clip: text) or (background-clip: text) {
+    background-image: linear-gradient(
+      177deg,
+      #ffffff 0%,
+      #eaf0f4 20%,
+      #949fa8 42%,
+      #ffffff 53%,
+      #f0dcd6 63%,
+      #b4c2cb 80%,
+      #ffffff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Ticker. The track carries two copies of its content, so -50% is exactly one
+   full set and the seam is invisible. */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll linear infinite;
+}
+
+/* Fade the ends so items enter and leave rather than being cut off. */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
